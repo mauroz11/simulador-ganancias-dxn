@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simulador de Ganancias DXN</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div class="brand-mark">
+          <img src="imagenes de productos dxn app/logo dxn.webp" alt="DXN" />
+        </div>
+        <div>
+          <p class="eyebrow">Red de consumo</p>
+          <h1>Simulador de Ganancias DXN</h1>
+        </div>
+      </header>
+
+      <section class="hero-panel">
+        <div>
+          <span class="section-kicker">Distribuidor</span>
+          <h2>Rango y porcentaje actual</h2>
+        </div>
+        <label class="rank-picker">
+          <span>Rango</span>
+          <select id="rankSelect"></select>
+        </label>
+        <div class="rank-track" id="rankTrack"></div>
+      </section>
+
+      <section class="summary-grid" aria-label="Resumen de ganancias">
+        <article class="metric-card primary">
+          <span>Ganancia estimada</span>
+          <strong id="totalProfit">$0</strong>
+          <small id="profitCaption">Calculada según el rango seleccionado</small>
+        </article>
+        <article class="metric-card">
+          <span>PV total</span>
+          <strong id="totalPv">0 PV</strong>
+        </article>
+        <article class="metric-card">
+          <span>SV total</span>
+          <strong id="totalSv">$0</strong>
+        </article>
+        <article class="metric-card">
+          <span>Consumidores</span>
+          <strong id="consumerCount">0</strong>
+        </article>
+      </section>
+
+      <section class="workspace">
+        <aside class="consumer-panel">
+          <div class="panel-heading">
+            <div>
+              <span class="section-kicker">Red</span>
+              <h2>Consumidores</h2>
+            </div>
+            <button class="icon-button" id="addConsumerBtn" title="Agregar consumidor" aria-label="Agregar consumidor">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+          </div>
+          <div class="consumer-list" id="consumerList"></div>
+        </aside>
+
+        <section class="catalog-panel">
+          <div class="panel-heading sticky-catalog">
+            <div>
+              <span class="section-kicker">Pedido</span>
+              <h2>Agregar productos</h2>
+            </div>
+            <label class="consumer-picker">
+              <span>Para</span>
+              <select id="activeConsumerSelect"></select>
+            </label>
+          </div>
+
+          <div class="search-row">
+            <label class="search-box">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.3-4.3M10.8 18a7.2 7.2 0 1 1 0-14.4 7.2 7.2 0 0 1 0 14.4Z"/></svg>
+              <input id="productSearch" type="search" placeholder="Buscar producto" autocomplete="off" />
+            </label>
+            <div class="filter-tabs" id="categoryTabs" aria-label="Categorías"></div>
+          </div>
+
+          <div class="product-grid" id="productGrid"></div>
+        </section>
+      </section>
+
+      <section class="insights-panel">
+        <div class="panel-heading">
+          <div>
+            <span class="section-kicker">Lectura rápida</span>
+            <h2>Ganancia por consumidor</h2>
+          </div>
+          <strong id="bestConsumer">Sin pedidos</strong>
+        </div>
+        <div class="chart-list" id="consumerChart"></div>
+      </section>
+    </main>
+
+    <nav class="mobile-nav" aria-label="Accesos rápidos">
+      <a href="#consumerList" aria-label="Consumidores">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>
+      </a>
+      <a href="#productGrid" aria-label="Productos">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 8-9-5-9 5 9 5 9-5ZM3 8v8l9 5 9-5V8M12 13v8"/></svg>
+      </a>
+      <a href="#totalProfit" aria-label="Resumen">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M8 17V9M13 17V5M18 17v-6"/></svg>
+      </a>
+    </nav>
+
+    <script src="app.js"></script>
+  </body>
+</html>
